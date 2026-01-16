@@ -1,0 +1,362 @@
+/**
+ * Vue Widget UI - 基础样式
+ */
+
+@import './variables.less';
+@import './mixins.less';
+
+// ============================================
+// Reset
+// ============================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: @font-family;
+  font-size: @font-size-base;
+  line-height: @line-height-base;
+  color: @text-color;
+  background-color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ============================================
+// 标题
+// ============================================
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  color: @heading-color;
+  font-weight: @font-weight-medium;
+}
+
+h1 { font-size: 38px; }
+h2 { font-size: 30px; }
+h3 { font-size: 24px; }
+h4 { font-size: 20px; }
+h5 { font-size: 16px; }
+h6 { font-size: 14px; }
+
+// ============================================
+// 链接
+// ============================================
+
+a {
+  color: @primary-color;
+  text-decoration: none;
+  background-color: transparent;
+  outline: none;
+  cursor: pointer;
+  transition: color @animation-duration-base;
+
+  &:hover {
+    color: @primary-color-hover;
+  }
+
+  &:active {
+    color: @primary-color-active;
+  }
+}
+
+// ============================================
+// 列表
+// ============================================
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// ============================================
+// 表单
+// ============================================
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  -webkit-appearance: button;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  box-sizing: border-box;
+  padding: 0;
+}
+
+textarea {
+  overflow: auto;
+  resize: vertical;
+}
+
+// ============================================
+// 图片
+// ============================================
+
+img {
+  vertical-align: middle;
+  border-style: none;
+}
+
+svg {
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+// ============================================
+// 表格
+// ============================================
+
+table {
+  border-collapse: collapse;
+}
+
+// ============================================
+// 分割线
+// ============================================
+
+hr {
+  margin: @spacing-md 0;
+  border: 0;
+  border-top: 1px solid @border-color-split;
+}
+
+// ============================================
+// 代码
+// ============================================
+
+code,
+kbd,
+pre,
+samp {
+  font-family: @font-family-code;
+  font-size: 1em;
+}
+
+code {
+  padding: 0.2em 0.4em;
+  background-color: @background-color-base;
+  border-radius: @border-radius-sm;
+}
+
+pre {
+  margin: 0;
+  padding: @spacing-md;
+  overflow: auto;
+  background-color: @background-color-base;
+  border-radius: @border-radius-base;
+}
+
+// ============================================
+// 动画关键帧
+// ============================================
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeftIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRightIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoomOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ripple-effect {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+// ============================================
+// Loading 动画
+// ============================================
+
+.v-loading-mask {
+  .absolute-full();
+  background: rgba(255, 255, 255, 0.8);
+  z-index: @zindex-modal;
+  .flex-center();
+}
+
+.v-loading-spinner {
+  .size(40px);
+}
+
+.v-loading-circular {
+  animation: spin 2s linear infinite;
+  .size(100%);
+}
+
+.v-loading-path {
+  stroke: @primary-color;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 90, 150;
+  stroke-dashoffset: 0;
+  animation: loading-dash 1.5s ease-in-out infinite;
+}
+
+@keyframes loading-dash {
+  0% {
+    stroke-dasharray: 1, 200;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -40px;
+  }
+  100% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -120px;
+  }
+}
+
+// ============================================
+// 高亮样式
+// ============================================
+
+mark.highlight {
+  padding: 0 2px;
+  background-color: @warning-color-light;
+  color: @warning-color-active;
+}
+
+// ============================================
+// 辅助类
+// ============================================
+
+.clearfix {
+  .clearfix();
+}
+
+.text-ellipsis {
+  .ellipsis();
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.float-left { float: left; }
+.float-right { float: right; }
+
+.hidden { display: none !important; }
+.visible { visibility: visible !important; }
+.invisible { visibility: hidden !important; }
+
+.cursor-pointer { cursor: pointer; }
+.cursor-not-allowed { cursor: not-allowed; }

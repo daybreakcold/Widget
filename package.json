@@ -1,0 +1,31 @@
+{
+  "name": "vue-widget-ui",
+  "version": "1.0.0",
+  "description": "A comprehensive Vue.js UI component library",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "lint": "eslint src --ext .js,.vue"
+  },
+  "keywords": [
+    "vue",
+    "ui",
+    "components",
+    "widget"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "vue": "^2.7.14"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue2": "^2.2.0",
+    "less": "^4.2.0",
+    "vite": "^5.0.0",
+    "vitest": "^1.0.0"
+  }
+}

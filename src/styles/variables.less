@@ -1,0 +1,183 @@
+/**
+ * Vue Widget UI - 样式变量
+ */
+
+// ============================================
+// 颜色系统
+// ============================================
+
+// 主色调
+@primary-color: #1890ff;
+@primary-color-hover: #40a9ff;
+@primary-color-active: #096dd9;
+@primary-color-light: #e6f7ff;
+
+// 功能色
+@success-color: #52c41a;
+@success-color-hover: #73d13d;
+@success-color-active: #389e0d;
+@success-color-light: #f6ffed;
+
+@warning-color: #faad14;
+@warning-color-hover: #ffc53d;
+@warning-color-active: #d48806;
+@warning-color-light: #fffbe6;
+
+@error-color: #f5222d;
+@error-color-hover: #ff4d4f;
+@error-color-active: #cf1322;
+@error-color-light: #fff1f0;
+
+@info-color: #1890ff;
+
+// 中性色
+@text-color: rgba(0, 0, 0, 0.85);
+@text-color-secondary: rgba(0, 0, 0, 0.65);
+@text-color-disabled: rgba(0, 0, 0, 0.25);
+@text-color-inverse: #fff;
+
+@heading-color: rgba(0, 0, 0, 0.85);
+
+@border-color-base: #d9d9d9;
+@border-color-split: #f0f0f0;
+
+@background-color-base: #f5f5f5;
+@background-color-light: #fafafa;
+
+// 阴影
+@shadow-color: rgba(0, 0, 0, 0.15);
+@shadow-1: 0 2px 8px @shadow-color;
+@shadow-2: 0 4px 12px @shadow-color;
+
+// ============================================
+// 字体
+// ============================================
+
+@font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+  Arial, 'Noto Sans', sans-serif;
+@font-family-code: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+@font-size-sm: 12px;
+@font-size-base: 14px;
+@font-size-lg: 16px;
+@font-size-xl: 20px;
+
+@font-weight-normal: 400;
+@font-weight-medium: 500;
+@font-weight-bold: 600;
+
+@line-height-base: 1.5715;
+@line-height-lg: 1.5;
+
+// ============================================
+// 尺寸
+// ============================================
+
+// 间距
+@spacing-xs: 4px;
+@spacing-sm: 8px;
+@spacing-md: 16px;
+@spacing-lg: 24px;
+@spacing-xl: 32px;
+
+// 圆角
+@border-radius-sm: 2px;
+@border-radius-base: 4px;
+@border-radius-lg: 8px;
+@border-radius-xl: 16px;
+@border-radius-round: 9999px;
+
+// 边框
+@border-width-base: 1px;
+@border-style-base: solid;
+@border-base: @border-width-base @border-style-base @border-color-base;
+
+// 组件高度
+@height-sm: 24px;
+@height-base: 32px;
+@height-lg: 40px;
+
+// ============================================
+// 动画
+// ============================================
+
+@animation-duration-base: 0.3s;
+@animation-duration-slow: 0.5s;
+@animation-duration-fast: 0.15s;
+
+@ease-base: cubic-bezier(0.645, 0.045, 0.355, 1);
+@ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+@ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+@ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+
+// ============================================
+// Z-index
+// ============================================
+
+@zindex-dropdown: 1050;
+@zindex-sticky: 1020;
+@zindex-fixed: 1030;
+@zindex-modal-backdrop: 1040;
+@zindex-modal: 1050;
+@zindex-popover: 1060;
+@zindex-tooltip: 1070;
+@zindex-message: 1080;
+
+// ============================================
+// 响应式断点
+// ============================================
+
+@screen-xs: 480px;
+@screen-sm: 576px;
+@screen-md: 768px;
+@screen-lg: 992px;
+@screen-xl: 1200px;
+@screen-xxl: 1600px;
+
+// ============================================
+// 组件变量
+// ============================================
+
+// Button
+@btn-padding-horizontal-sm: 8px;
+@btn-padding-horizontal: 15px;
+@btn-padding-horizontal-lg: 15px;
+
+// Input
+@input-height-sm: @height-sm;
+@input-height-base: @height-base;
+@input-height-lg: @height-lg;
+@input-padding-horizontal: 11px;
+@input-padding-horizontal-sm: 7px;
+@input-padding-horizontal-lg: 11px;
+@input-bg: #fff;
+@input-placeholder-color: rgba(0, 0, 0, 0.25);
+
+// Modal
+@modal-header-padding: 16px 24px;
+@modal-body-padding: 24px;
+@modal-footer-padding: 10px 16px;
+@modal-mask-bg: rgba(0, 0, 0, 0.45);
+
+// Table
+@table-header-bg: @background-color-light;
+@table-row-hover-bg: @background-color-light;
+@table-padding-vertical: 16px;
+@table-padding-horizontal: 16px;
+
+// Card
+@card-padding: 24px;
+@card-head-padding: 16px;
+@card-radius: @border-radius-base;
+@card-shadow: @shadow-1;
+
+// Menu
+@menu-item-height: 40px;
+@menu-item-padding: 0 20px;
+@menu-collapsed-width: 80px;
+
+// Tooltip
+@tooltip-bg: rgba(0, 0, 0, 0.75);
+@tooltip-color: #fff;
+@tooltip-arrow-width: 5px;
+@tooltip-max-width: 250px;
