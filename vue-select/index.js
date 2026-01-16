@@ -1,20 +1,14 @@
 Vue.filter('searchFor', function (value, searchString) {
-  
-
-  var result = [];
-  
   if (!searchString) {
     return value;
   }
-  
+
   searchString = searchString.trim().toLowerCase();
-  
-  result = value.filter(function (item) {
-    if (item.title.toLowerCase().indexOf(searchString) !== -1) {
-      return item;
-    }
-  })
-  return result;
+
+  return value.filter(function (item) {
+    // filter 回调应返回 boolean 值
+    return item.title.toLowerCase().indexOf(searchString) !== -1;
+  });
 })
 
 
@@ -48,7 +42,7 @@ var demo = new Vue({
   methods: {
     keyup: function () {
       this.hide = false
-      if (this.searchString == "") {
+      if (this.searchString === '') {
         this.hide = true
       }
     },

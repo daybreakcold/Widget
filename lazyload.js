@@ -1,75 +1,112 @@
 /**
- * Created by zhengzhaozhao on 2017/3/17.
+ * 图片懒加载模块
+ * 提供 jQuery 版本和原生 JS 版本两种实现
  */
 
-var n = 0,
-  imgNum = $("img").length,
-  img = $('img');
-lazyload();
+// ============================================
+// 节流函数 - 优化滚动事件性能
+// ============================================
+function throttle(fn, delay, time) {
+  var timeout = null;
+  var startTime = new Date().getTime();
 
-
-$(window).scroll(lazyload)
-
-function lazyload(event) {
-  for (var i = n;i<imgNum;i++){
-    if(img.eq(i).offset().top < parseInt($(window).height()) + parseInt($(window).scrollTop())){
-      if(img.eq(i).attr("src") === "default.jpg"){
-        var src = img.eq(i).attr("data-src");
-        img.eq(i).attr("src", src);
-  
-        n = i + 1;
-        
-      }
-    }
-  }
-}
-
-//简单的节流函数
-//fun 要执行的函数
-//delay 延迟
-//time 在time时间内必须执行一次
-function throttle(fun,delay,time) {
-  var timeout ,
-    startTime = new Date();
-  
   return function () {
-    var context = this,
-      args = arguments,
-      curTime = new Date()
-    
-    clearTimeout(timeout)
-    //如果达到了规定的触发时间间隔，触发 handler
-    
-    if(curTime - startTime >= time){
-     fun.apply(context,args);
-     startTime = curTime
-      // 没达到触发间隔，重新设定定时器
+    var context = this;
+    var args = arguments;
+    var curTime = new Date().getTime();
+
+    clearTimeout(timeout);
+
+    // 如果达到了规定的触发时间间隔，立即触发
+    if (curTime - startTime >= time) {
+      fn.apply(context, args);
+      startTime = curTime;
     } else {
-      timeout = setTimeout(fun,delay)
+      // 没达到触发间隔，设定定时器延迟执行
+      timeout = setTimeout(function () {
+        fn.apply(context, args);
+      }, delay);
     }
-  }
+  };
 }
 
+// ============================================
+// jQuery 版本懒加载
+// ============================================
+var jQueryLazyload = (function () {
+  if (typeof $ === 'undefined') {
+    return null;
+  }
 
-var num = document.getElementsByTagName('img').length;
-var img = document.getElementsByTagName("img");
-var n = 0; //存储图片加载到的位置，避免每次都从第一张图片开始遍历
+  var loadedIndex = 0;
 
-lazyload(); //页面载入完毕加载可是区域内的图片
+  function load() {
+    var $images = $('img[data-src]');
+    var imgCount = $images.length;
+    var windowHeight = $(window).height();
+    var scrollTop = $(window).scrollTop();
 
-window.onscroll = lazyload;
-
-function lazyload() {
-  var seeHeight = document.documentElement.clientHeight; //可见区域高度
-  var scrollTop = document.documentElement.scrollTop || document.body.scrollTop; //滚动条距离顶部高度
-  for (var i = n; i < num; i++) {
-    if (img[i].offsetTop < seeHeight + scrollTop) {
-      if (img[i].getAttribute("src") == "default.jpg") {
-        img[i].src = img[i].getAttribute("data-src");
+    for (var i = loadedIndex; i < imgCount; i++) {
+      var $img = $images.eq(i);
+      if ($img.offset().top < windowHeight + scrollTop) {
+        var src = $img.attr('data-src');
+        if (src && $img.attr('src') === 'default.jpg') {
+          $img.attr('src', src);
+          loadedIndex = i + 1;
+        }
       }
-      n = i + 1;
     }
   }
-}
 
+  return {
+    init: function () {
+      load();
+      $(window).scroll(throttle(load, 100, 300));
+    }
+  };
+})();
 
+// ============================================
+// 原生 JS 版本懒加载
+// ============================================
+var nativeLazyload = (function () {
+  var loadedIndex = 0;
+
+  function load() {
+    var images = document.querySelectorAll('img[data-src]');
+    var imgCount = images.length;
+    var seeHeight = document.documentElement.clientHeight;
+    var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+
+    for (var i = loadedIndex; i < imgCount; i++) {
+      var img = images[i];
+      if (img.offsetTop < seeHeight + scrollTop) {
+        var src = img.getAttribute('data-src');
+        if (src && img.getAttribute('src') === 'default.jpg') {
+          img.src = src;
+          loadedIndex = i + 1;
+        }
+      }
+    }
+  }
+
+  return {
+    init: function () {
+      load();
+      window.addEventListener('scroll', throttle(load, 100, 300));
+    }
+  };
+})();
+
+// ============================================
+// 自动初始化 - 优先使用原生版本
+// ============================================
+(function () {
+  if (document.readyState === 'complete') {
+    nativeLazyload.init();
+  } else {
+    window.addEventListener('DOMContentLoaded', function () {
+      nativeLazyload.init();
+    });
+  }
+})();

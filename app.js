@@ -1,8 +1,8 @@
 // app.js
 new Vue({
-  
+
   el: '#events',
-  
+
   data: {
     event: {
       name: '',
@@ -11,6 +11,13 @@ new Vue({
     },
     events: []
   },
+
+  // 生命周期钩子应该在 methods 外部
+  mounted: function () {
+    console.log('run')
+    this.fetchEvents()
+  },
+
   methods: {
     fetchEvents: function () {
       var events = [
@@ -35,12 +42,7 @@ new Vue({
       ];
       this.events = events;
     },
-  
-    mounted: function () {
-      console.log('run')
-      this.fetchEvents()
-    },
-    
+
     addEvent: function () {
       if (this.event.name) {
         this.events.push(this.event)
@@ -51,12 +53,11 @@ new Vue({
         }
       }
     },
+
     deleteEvent: function (index) {
-      if (confirm("Are you sure you want to delete this event?")) {
+      if (window.confirm('Are you sure you want to delete this event?')) {
         this.events.splice(index, 1)
       }
     }
-    
-    
   }
 })
